@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAYA Construction — exceptional renovations, Columbus GA</title>
+    <meta name="description"
+        content="Premium bathroom renovations, custom decks, and residential remodeling in Columbus, Georgia. Craftsmanship, transparency, and reliable timelines.">
+    <link rel="preconnect" href="https://api.fontshare.com">
+    <link rel="stylesheet"
+        href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=general-sans@400,500,600&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --charcoal: #111111;
+            --charcoal-soft: #181818;
+            --charcoal-panel: #1c1b19;
+            --offwhite: #F7F5F2;
+            --gold: #C6A15B;
+            --gold-soft: #dcc08a;
+            --gray: #7B7B7B;
+            --line: rgba(247, 245, 242, 0.10);
+            --line-strong: rgba(247, 245, 242, 0.18);
+            --ease: cubic-bezier(.16, .84, .44, 1);
+            --display: 'Clash Display', 'Georgia', serif;
+            --body: 'General Sans', -apple-system, sans-serif;
+        }
+
+        html {
+            background: var(--charcoal);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--charcoal);
+            color: var(--offwhite);
+            font-family: var(--body);
+            font-weight: 400;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--gold);
+            color: var(--charcoal);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        button {
+            font-family: inherit;
+            border: none;
+            background: none;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .wrap {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 0 clamp(24px, 5vw, 64px);
+        }
+
+        .eyebrow {
+            font-size: .72rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 26px;
+            height: 1px;
+            background: var(--gold);
+            display: inline-block;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--display);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            line-height: 1.04;
+        }
+
+        /* header / nav */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 500;
+            padding: 26px 0;
+            transition: background .5s var(--ease), padding .4s var(--ease);
+            border-bottom: 1px solid transparent;
+        }
+
+        header.scrolled {
+            background: rgba(17, 17, 17, .82);
+            backdrop-filter: blur(14px);
+            padding: 16px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        nav.wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--display);
+            font-size: 1.3rem;
+            letter-spacing: .04em;
+            font-weight: 600;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.6rem;
+            font-size: .86rem;
+            letter-spacing: .02em;
+        }
+
+        .nav-links a {
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width .4s var(--ease);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            border: 1px solid var(--line-strong);
+            padding: 11px 24px;
+            font-size: .82rem;
+            letter-spacing: .04em;
+            border-radius: 2px;
+            transition: all .4s var(--ease);
+        }
+
+        .nav-cta:hover {
+            background: var(--gold);
+            border-color: var(--gold);
+            color: var(--charcoal);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            z-index: 600;
+        }
+
+        .burger span {
+            width: 100%;
+            height: 1px;
+            background: var(--offwhite);
+            transition: transform .35s var(--ease), opacity .3s;
+        }
+
+        .burger.active span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .burger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger.active span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 490;
+            background: var(--charcoal);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: opacity .4s var(--ease), transform .4s var(--ease), visibility 0s linear .4s;
+        }
+
+        .mobile-menu.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            transition: opacity .4s var(--ease), transform .4s var(--ease);
+        }
+
+        .mobile-menu a {
+            font-family: var(--display);
+            font-size: 1.7rem;
+            font-weight: 500;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .6rem;
+            padding: 16px 32px;
+            font-size: .86rem;
+            letter-spacing: .03em;
+            border-radius: 2px;
+            transition: all .45s var(--ease);
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--charcoal);
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-soft);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px -10px rgba(198, 161, 91, .45);
+        }
+
+        .btn-ghost {
+            border: 1px solid var(--line-strong);
+            color: var(--offwhite);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .btn-arrow {
+            transition: transform .4s var(--ease);
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        @media (max-width:880px) {
+            .nav-links {
+                display: none;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+        }
+
+        @media (min-width:881px) {
+            .mobile-menu {
+                display: none;
+            }
+        }
+
+        /* hero */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 680px;
+            display: flex;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 118%;
+            object-fit: cover;
+            object-position: center 30%;
+            filter: saturate(1.02) brightness(.62);
+        }
+
+        .hero-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(17, 17, 17, .55) 0%, rgba(17, 17, 17, .15) 32%, rgba(17, 17, 17, .35) 65%, rgba(17, 17, 17, .96) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            padding-bottom: clamp(48px, 7vw, 86px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 5.6rem);
+            max-width: 15em;
+            margin-bottom: 1.6rem;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold-soft);
+            font-weight: 400;
+        }
+
+        .hero-sub {
+            max-width: 480px;
+            color: rgba(247, 245, 242, .78);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 2.6rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 3.2rem;
+        }
+
+        .trust-row {
+            display: flex;
+            gap: clamp(1.6rem, 4vw, 3.2rem);
+            flex-wrap: wrap;
+            border-top: 1px solid var(--line);
+            padding-top: 1.8rem;
+        }
+
+        .trust-item {
+            display: flex;
+            flex-direction: column;
+            gap: .3rem;
+        }
+
+        .trust-num {
+            font-family: var(--display);
+            font-size: 1.7rem;
+            color: var(--gold-soft);
+            font-weight: 500;
+        }
+
+        .trust-label {
+            font-size: .74rem;
+            color: var(--gray);
+            letter-spacing: .04em;
+            text-transform: uppercase;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            right: clamp(24px, 5vw, 64px);
+            bottom: 40px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            font-size: .68rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: rgba(247, 245, 242, .55);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 52px;
+            background: rgba(247, 245, 242, .25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scroll-line::after {
+            content: "";
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            animation: scrolldrop 2.2s ease-in-out infinite;
+        }
+
+        @keyframes scrolldrop {
+            0% {
+                top: -100%;
+            }
+
+            60% {
+                top: 100%;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        @media (max-width:700px) {
+            .hero-scroll {
+                display: none;
+            }
+        }
+
+        .section-pad {
+            padding: clamp(90px, 12vw, 160px) 0;
+        }
+
+        .transform-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .transform-head h2 {
+            font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+            max-width: 9em;
+        }
+
+        .transform-head p {
+            max-width: 360px;
+            color: var(--gray);
+            font-size: .98rem;
+            line-height: 1.65;
+        }
+
+        /* compare slider */
+        .compare {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9.5;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: ew-resize;
+            background: #000;
+            touch-action: none;
+            border: 1px solid var(--line);
+        }
+
+        .compare img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        .compare-before {
+            position: absolute;
+            inset: 0;
+        }
+
+        .compare-after {
+            position: absolute;
+            inset: 0;
+            width: 52%;
+            overflow: hidden;
+        }
+
+        .compare-after img {
+            width: var(--imgw);
+            max-width: none;
+            height: 100%;
+        }
+
+        .compare-handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 52%;
+            width: 2px;
+            background: var(--gold);
+            transform: translateX(-1px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .compare-grip {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--offwhite);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+        }
+
+        .compare-grip span {
+            width: 2px;
+            height: 14px;
+            background: var(--charcoal);
+            display: inline-block;
+        }
+
+        .compare-tag {
+            position: absolute;
+            top: 20px;
+            padding: 7px 16px;
+            font-size: .7rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            background: rgba(17, 17, 17, .55);
+            backdrop-filter: blur(6px);
+            border: 1px solid var(--line-strong);
+        }
+
+        .tag-before {
+            left: 20px;
+        }
+
+        .tag-after {
+            right: 20px;
+        }
+
+        .transform-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--line);
+            margin-top: 1px;
+            border: 1px solid var(--line);
+        }
+
+        .transform-stats div {
+            background: var(--charcoal);
+            padding: 2rem 1.4rem;
+        }
+
+        .transform-stats .num {
+            font-family: var(--display);
+            font-size: 2.1rem;
+            color: var(--gold);
+            display: block;
+            margin-bottom: .3rem;
+        }
+
+        .transform-stats .lbl {
+            font-size: .78rem;
+            color: var(--gray);
+            letter-spacing: .03em;
+        }
+
+        @media (max-width:760px) {
+            .transform-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .transform-head {
+                margin-bottom: 2rem;
+            }
+
+            .transform-head p {
+                max-width: 100%;
+            }
+        }
+
+        /* services */
+        .services {
+            background: var(--offwhite);
+            color: var(--charcoal);
+        }
+
+        .services .eyebrow {
+            color: #a8804a;
+        }
+
+        .service-row {
+            display: grid;
+            grid-template-columns: 0.9fr 1.5fr;
+            gap: 0;
+            border-top: 1px solid rgba(17, 17, 17, .12);
+            align-items: stretch;
+        }
+
+        .service-row:last-child {
+            border-bottom: 1px solid rgba(17, 17, 17, .12);
+        }
+
+        .service-info {
+            padding: 3.2rem 2.4rem 3.2rem 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .service-index {
+            font-family: var(--display);
+            font-size: .9rem;
+            color: var(--gray);
+        }
+
+        .service-info h3 {
+            font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+            font-weight: 500;
+        }
+
+        .service-info p {
+            color: #555;
+            font-size: .96rem;
+            line-height: 1.65;
+            max-width: 34ch;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .82rem;
+            letter-spacing: .03em;
+            margin-top: .4rem;
+            width: fit-content;
+            border-bottom: 1px solid #C6A15B;
+            padding-bottom: 2px;
+        }
+
+        .service-media {
+            position: relative;
+            overflow: hidden;
+            min-height: 280px;
+        }
+
+        .service-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            transform: scale(1.08);
+            transition: transform 1.1s var(--ease), filter .6s;
+            filter: grayscale(.15);
+        }
+
+        .service-row:hover .service-media img {
+            transform: scale(1);
+            filter: grayscale(0);
+        }
+
+        @media (max-width:820px) {
+            .service-row {
+                grid-template-columns: 1fr;
+            }
+
+            .service-info {
+                padding: 2.2rem 0 1.4rem;
+            }
+
+            .service-media {
+                aspect-ratio: 16/10;
+                min-height: 200px;
+            }
+        }
+
+        /* why */
+        .why {
+            background: var(--charcoal-soft);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .why-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .why-item {
+            padding: 1.8rem 0;
+            border-top: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: 70px 1fr;
+            gap: 1.4rem;
+            align-items: baseline;
+            cursor: default;
+        }
+
+        .why-list .why-item:last-child {
+            border-bottom: 1px solid var(--line);
+        }
+
+        .why-item .n {
+            font-family: var(--display);
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .why-item h4 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: .5rem;
+        }
+
+        .why-item p {
+            color: var(--gray);
+            font-size: .92rem;
+            line-height: 1.6;
+            max-width: 42ch;
+        }
+
+        .why-visual {
+            position: sticky;
+            top: 120px;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .why-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @media (max-width:900px) {
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .why-visual {
+                position: relative;
+                top: 0;
+                order: -1;
+                aspect-ratio: 16/9;
+            }
+        }
+
+        /* ===== PROJECTS (MODERN CASE STUDIES - SMOOTH HORIZONTAL) ===== */
+        .projects-section {
+            position: relative;
+            background: var(--charcoal-soft);
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .projects-inner {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .projects-header {
+            padding: 0 clamp(24px, 5vw, 64px);
+            margin-bottom: 2.6rem;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .projects-header h2 {
+            font-size: clamp(2rem, 4vw, 3.2rem);
+        }
+
+        .projects-progress {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: .7rem;
+            min-width: 170px;
+        }
+
+        .projects-progress-index {
+            font-family: var(--display);
+            font-size: .92rem;
+            letter-spacing: .02em;
+            color: var(--gray);
+        }
+
+        .projects-progress-index #projCurrent {
+            color: var(--gold-soft);
+        }
+
+        .projects-progress-track {
+            position: relative;
+            width: 170px;
+            height: 1px;
+            background: var(--line-strong);
+        }
+
+        .projects-progress-fill {
+            position: absolute;
+            top: -1px;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--gold);
+            border-radius: 2px;
+            transition: width .1s linear;
+        }
+
+        .projects-scroll-container {
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .projects-track {
+            display: flex;
+            gap: 2rem;
+            padding-left: clamp(24px, 5vw, 64px);
+            padding-right: clamp(24px, 5vw, 64px);
+        }
+
+        .project-card {
+            flex: 0 0 clamp(300px, 32vw, 460px);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            transition: transform .5s var(--ease);
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-image {
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            position: relative;
+            border-radius: 3px;
+            background: var(--charcoal-panel);
+            box-shadow: 0 30px 50px -32px rgba(0, 0, 0, .65);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s var(--ease);
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.06);
+        }
+
+        .project-number {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            font-family: var(--display);
+            font-size: .85rem;
+            color: var(--offwhite);
+            background: rgba(17, 17, 17, .5);
+            padding: 5px 12px;
+            backdrop-filter: blur(6px);
+            border-radius: 2px;
+            z-index: 2;
+        }
+
+        .project-info h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: .6rem;
+        }
+
+        .project-details {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+            font-size: .86rem;
+            color: var(--gray);
+            line-height: 1.55;
+        }
+
+        .project-details b {
+            color: var(--gold-soft);
+            font-weight: 500;
+        }
+
+        @media (max-width:900px) {
+            .project-card {
+                flex: 0 0 75vw;
+            }
+
+            .project-info h3 {
+                font-size: 1.2rem;
+            }
+
+            .project-details {
+                font-size: .8rem;
+            }
+
+            .projects-header {
+                margin-bottom: 2rem;
+            }
+
+            .projects-progress {
+                display: none;
+            }
+
+            .projects-section {
+                height: auto;
+            }
+
+            .projects-inner {
+                height: auto;
+                padding: clamp(70px, 16vw, 110px) 0;
+            }
+
+            .projects-scroll-container {
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scroll-snap-type: x proximity;
+                scrollbar-width: none;
+            }
+
+            .projects-scroll-container::-webkit-scrollbar {
+                display: none;
+            }
+
+            .project-card {
+                scroll-snap-align: start;
+            }
+        }
+
+        @media (max-width:600px) {
+            .project-card {
+                flex: 0 0 82vw;
+            }
+        }
+
+        .testimonials {
+            background: var(--offwhite);
+            color: var(--charcoal);
+        }
+
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.6rem;
+        }
+
+        .test-card {
+            background: #fff;
+            border: 1px solid rgba(17, 17, 17, .08);
+            padding: 2.4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+            transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+        }
+
+        .test-card:nth-child(2) {
+            transform: translateY(-1.2rem);
+        }
+
+        .test-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 60px -30px rgba(17, 17, 17, .25);
+        }
+
+        .test-card:nth-child(2):hover {
+            transform: translateY(-7.2rem);
+        }
+
+        .stars {
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-size: .9rem;
+        }
+
+        .test-quote {
+            font-size: 1.02rem;
+            line-height: 1.65;
+            color: #2a2a2a;
+        }
+
+        .test-person {
+            display: flex;
+            align-items: center;
+            gap: .9rem;
+            margin-top: auto;
+        }
+
+        .test-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex: none;
+        }
+
+        .test-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .test-name {
+            font-size: .88rem;
+            font-weight: 600;
+        }
+
+        .test-role {
+            font-size: .78rem;
+            color: #888;
+        }
+
+        @media (max-width:860px) {
+            .test-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .test-card:nth-child(2) {
+                transform: none;
+            }
+
+            .test-card:nth-child(2):hover {
+                transform: translateY(-6px);
+            }
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .process-step {
+            padding: 2.6rem 1.8rem 2.6rem 0;
+            border-right: 1px solid var(--line);
+            position: relative;
+        }
+
+        .process-step:last-child {
+            border-right: none;
+        }
+
+        .process-num {
+            font-family: var(--display);
+            font-size: 2.6rem;
+            color: var(--gold);
+            opacity: .85;
+            display: block;
+            margin-bottom: 1.4rem;
+        }
+
+        .process-step h4 {
+            font-size: 1.15rem;
+            font-weight: 500;
+            margin-bottom: .7rem;
+        }
+
+        .process-step p {
+            color: var(--gray);
+            font-size: .88rem;
+            line-height: 1.6;
+        }
+
+        .process-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 1px;
+            width: 0;
+            background: var(--gold);
+        }
+
+        @media (max-width:820px) {
+            .process-grid {
+                grid-template-columns: 1fr 1fr;
+                row-gap: 2rem;
+            }
+
+            .process-step {
+                border-right: none;
+                border-bottom: 1px solid var(--line);
+                padding: 0 1.4rem 2rem 0;
+            }
+        }
+
+        @media (max-width:520px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cta {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, #16140f 0%, #111111 60%);
+            text-align: center;
+        }
+
+        .cta::before {
+            content: "";
+            position: absolute;
+            width: 640px;
+            height: 640px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(198, 161, 91, .16) 0%, transparent 70%);
+            top: -260px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .cta-inner {
+            position: relative;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            margin-bottom: 1.4rem;
+        }
+
+        .cta p {
+            color: rgba(247, 245, 242, .7);
+            font-size: 1.05rem;
+            margin-bottom: 2.6rem;
+            line-height: 1.6;
+        }
+
+        .cta-meta {
+            margin-top: 2.6rem;
+            display: flex;
+            justify-content: center;
+            gap: 2.6rem;
+            flex-wrap: wrap;
+            font-size: .82rem;
+            color: var(--gray);
+        }
+
+        .cta-meta span {
+            color: var(--gold-soft);
+        }
+
+        footer {
+            background: var(--charcoal);
+            border-top: 1px solid var(--line);
+            padding: 76px 0 30px;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+            gap: 2.4rem;
+            padding-bottom: 56px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1.1rem;
+            display: block;
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            font-size: .9rem;
+            line-height: 1.6;
+            max-width: 32ch;
+        }
+
+        .footer-col h5 {
+            font-size: .74rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.3rem;
+            font-weight: 500;
+        }
+
+        .footer-col a,
+        .footer-col p {
+            display: block;
+            color: rgba(247, 245, 242, .72);
+            font-size: .9rem;
+            margin-bottom: .8rem;
+            transition: color .3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold-soft);
+        }
+
+        .footer-cta-btn {
+            margin-top: .4rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 26px;
+            font-size: .78rem;
+            color: var(--gray);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        @media (max-width:800px) {
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
+                row-gap: 2.4rem;
+            }
+        }
+
+        @media (max-width:520px) {
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        [data-reveal] {
+            opacity: 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: .001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .001ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <header id="siteHeader">
+        <nav class="wrap">
+            <a href="#top" class="logo">SAYA<span>.</span></a>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#projects">Projects</a>
+                <a href="#process">Process</a>
+                <a href="#testimonials">Reviews</a>
+            </div>
+            <a href="#cta" class="nav-cta">Schedule Consultation</a>
+            <button class="burger" id="burgerBtn" aria-label="Open menu"
+                aria-expanded="false"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a
+            href="#testimonials">Reviews</a>
+        <a href="#cta" class="btn btn-primary">Schedule Consultation</a>
+    </div>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-bg"><img
+                    src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1800&auto=format&fit=crop"
+                    alt="Premium bathroom renovation"></div>
+            <div class="hero-content">
+                <div class="wrap">
+                    <h1><span class="split-line"><span class="split-inner">Exceptional Renovations.</span></span><span
+                            class="split-line"><span class="split-inner"><em>Built Around Your
+                                    Vision.</em></span></span></h1>
+                    <p class="hero-sub" data-reveal>Premium bathroom renovations, custom decks, and residential
+                        remodeling — crafted with precision, transparency, and care, for homeowners in Columbus,
+                        Georgia.</p>
+                    <div class="hero-buttons" data-reveal>
+                        <a href="#cta" class="btn btn-primary">Schedule Consultation <span
+                                class="btn-arrow">→</span></a>
+                        <a href="#projects" class="btn btn-ghost">View Projects</a>
+                    </div>
+                    <div class="trust-row" data-reveal>
+                        <div class="trust-item"><span class="trust-num">2015</span><span
+                                class="trust-label">Founded</span></div>
+                        <div class="trust-item"><span class="trust-num">120+</span><span class="trust-label">Projects
+                                Completed</span></div>
+                        <div class="trust-item"><span class="trust-num">100%</span><span class="trust-label">Transparent
+                                Pricing</span></div>
+                        <div class="trust-item"><span class="trust-num">4.9★</span><span class="trust-label">Client
+                                Rating</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-scroll"><span>Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <section class="section-pad">
+            <div class="wrap">
+                <div class="transform-head" data-reveal>
+                    <div class="eyebrow">Before &amp; After</div>
+                </div>
+                <div class="transform-head" style="margin-top:-3.4rem;" data-reveal>
+                    <h2>See the transformation, drag to compare.</h2>
+                    <p>Every project starts as someone's dated, underused space. Drag the divider to see what precision
+                        and craftsmanship can do.</p>
+                </div>
+                <div class="compare" id="compareSlider" data-reveal>
+                    <div class="compare-before"><img
+                            src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1600&auto=format&fit=crop"
+                            alt="Outdated bathroom before renovation"></div>
+                    <div class="compare-after" id="compareAfter"><img id="afterImg" style="--imgw:100vw"
+                            src="https://images.unsplash.com/photo-1620626011761-996317b8d101?q=80&w=1600&auto=format&fit=crop"
+                            alt="Renovated bathroom"></div>
+                    <div class="compare-handle" id="compareHandle">
+                        <div class="compare-grip"><span></span><span></span></div>
+                    </div>
+                    <div class="compare-tag tag-before">Before</div>
+                    <div class="compare-tag tag-after">After</div>
+                </div>
+                <div class="transform-stats" data-reveal>
+                    <div><span class="num">4–6</span><span class="lbl">Week Avg. Timeline</span></div>
+                    <div><span class="num">120+</span><span class="lbl">Homes Transformed</span></div>
+                    <div><span class="num">10yr</span><span class="lbl">Workmanship Coverage</span></div>
+                    <div><span class="num">9</span><span class="lbl">Years Serving Columbus</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="services section-pad" id="services">
+            <div class="wrap">
+                <div class="eyebrow" data-reveal>What We Build</div>
+                <h2 style="font-size:clamp(2.1rem,4.4vw,3.6rem); max-width:12em; margin:1.4rem 0 3.4rem;" data-reveal>
+                    Four disciplines. One standard of craft.</h2>
+                <div class="service-row" data-reveal>
+                    <div class="service-info"><span class="service-index">01</span>
+                        <h3>Bathroom Renovations</h3>
+                        <p>Full gut renovations and refined updates — natural stone, custom tile work, and fixtures
+                            selected for how they'll wear in, not just how they photograph.</p><a href="#cta"
+                            class="service-link">Discuss your bathroom →</a>
+                    </div>
+                    <div class="service-media"><img
+                            src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?q=80&w=1400&auto=format&fit=crop"
+                            alt="Bathroom renovation"></div>
+                </div>
+                <div class="service-row" data-reveal>
+                    <div class="service-info"><span class="service-index">02</span>
+                        <h3>Custom Deck Construction</h3>
+                        <p>Outdoor living spaces built to Georgia's climate — engineered framing, premium decking
+                            materials, and layouts designed around how you actually use the yard.</p><a href="#cta"
+                            class="service-link">Plan your deck →</a>
+                    </div>
+                    <div class="service-media"><img
+                            src="https://i.pinimg.com/736x/fd/4d/c5/fd4dc51240d73f7db7a1b9b1c08a85de.jpg"
+                            alt="Custom deck"></div>
+                </div>
+                <div class="service-row" data-reveal>
+                    <div class="service-info"><span class="service-index">03</span>
+                        <h3>Residential Remodeling</h3>
+                        <p>Kitchens, living areas, and whole-home updates handled by one accountable team from first
+                            sketch to final walkthrough.</p><a href="#cta" class="service-link">Start your remodel →</a>
+                    </div>
+                    <div class="service-media"><img
+                            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1400&auto=format&fit=crop"
+                            alt="Kitchen remodel"></div>
+                </div>
+                <div class="service-row" data-reveal>
+                    <div class="service-info"><span class="service-index">04</span>
+                        <h3>Home Improvement Projects</h3>
+                        <p>Interior and exterior finish work — trim, siding, flooring, and detail upgrades that raise
+                            the whole home's baseline quality.</p><a href="#cta" class="service-link">Get a scope of
+                            work →</a>
+                    </div>
+                    <div class="service-media"><img
+                            src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=1400&auto=format&fit=crop"
+                            alt="Home improvement"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="why section-pad">
+            <div class="wrap">
+                <div class="eyebrow" data-reveal>Why SAYA</div>
+                <h2 style="font-size:clamp(2rem,4vw,3.2rem); margin:1.4rem 0 3.4rem; max-width:12em;" data-reveal>What
+                    you're actually paying for.</h2>
+                <div class="why-grid">
+                    <div class="why-list">
+                        <div class="why-item" data-reveal><span class="n">01</span>
+                            <div>
+                                <h4>Premium Craftsmanship</h4>
+                                <p>Every joint, seam, and finish is executed to a standard that holds up under close
+                                    inspection — not just at handoff.</p>
+                            </div>
+                        </div>
+                        <div class="why-item" data-reveal><span class="n">02</span>
+                            <div>
+                                <h4>Transparent Pricing</h4>
+                                <p>A detailed, itemized scope before work begins. No allowances that quietly become
+                                    change orders.</p>
+                            </div>
+                        </div>
+                        <div class="why-item" data-reveal><span class="n">03</span>
+                            <div>
+                                <h4>Quality Materials</h4>
+                                <p>We spec materials for how they perform over ten years, not just how they look on
+                                    delivery day.</p>
+                            </div>
+                        </div>
+                        <div class="why-item" data-reveal><span class="n">04</span>
+                            <div>
+                                <h4>Reliable Timelines</h4>
+                                <p>A realistic schedule set upfront, with clear communication if anything shifts — never
+                                    radio silence.</p>
+                            </div>
+                        </div>
+                        <div class="why-item" data-reveal><span class="n">05</span>
+                            <div>
+                                <h4>Personalized Service</h4>
+                                <p>A small, senior team on every job. You work directly with the people building your
+                                    home, start to finish.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="why-visual" data-reveal><img
+                            src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop"
+                            alt="Craftsman at work"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FEATURED PROJECTS (MODERN CASE STUDIES - SMOOTH HORIZONTAL) ===== -->
+        <section class="projects-section" id="projects">
+            <div class="projects-inner" id="projectsInner">
+                <div class="projects-header">
+                    <div>
+                        <div class="eyebrow" data-reveal>Featured Projects</div>
+                        <h2 data-reveal>Case studies in craftsmanship.</h2>
+                    </div>
+                    <div class="projects-progress" data-reveal>
+                        <span class="projects-progress-index"><span id="projCurrent">01</span> / 05</span>
+                        <div class="projects-progress-track">
+                            <div class="projects-progress-fill" id="projProgressFill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="projects-scroll-container">
+                    <div class="projects-track" id="projectsTrack">
+                        <div class="project-card">
+                            <div class="project-image"><span class="project-number">01</span><img
+                                    src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?q=80&w=1200&auto=format&fit=crop"
+                                    alt="Primary suite"></div>
+                            <div class="project-info">
+                                <h3>The Wynnton Primary Suite</h3>
+                                <div class="project-details"><span><b>Challenge —</b> cramped 1990s bath with failing
+                                        tile.</span><span><b>Solution —</b> reframed for curbless shower & freestanding
+                                        tub.</span><span><b>Result —</b> 5 weeks, on budget, zero change orders.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-image"><span class="project-number">02</span><img
+                                    src="https://images.unsplash.com/photo-1591825381459-3b0eb4a20d81?q=80&w=1200&auto=format&fit=crop"
+                                    alt="Deck"></div>
+                            <div class="project-info">
+                                <h3>Green Island Hills Deck</h3>
+                                <div class="project-details"><span><b>Challenge —</b> sloped yard with no usable outdoor
+                                        space.</span><span><b>Solution —</b> multi-level deck with built-in seating &
+                                        lighting.</span><span><b>Result —</b> the family's most-used room, indoors or
+                                        out.</span></div>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-image"><span class="project-number">03</span><img
+                                    src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop"
+                                    alt="Kitchen"></div>
+                            <div class="project-info">
+                                <h3>Midland Ave Kitchen</h3>
+                                <div class="project-details"><span><b>Challenge —</b> closed-off galley kitchen
+                                        disconnected from living space.</span><span><b>Solution —</b> opened wall,
+                                        waterfall island, custom cabinetry.</span><span><b>Result —</b> "unrecognizable
+                                        — in the best way."</span></div>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-image"><span class="project-number">04</span><img
+                                    src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=1200&auto=format&fit=crop"
+                                    alt="Guest bath"></div>
+                            <div class="project-info">
+                                <h3>Overlook Terrace Guest Bath</h3>
+                                <div class="project-details"><span><b>Challenge —</b> builder-grade bath that undersold
+                                        the home.</span><span><b>Solution —</b> matte black fixtures, large-format
+                                        porcelain, custom vanity.</span><span><b>Result —</b> delivered two days ahead
+                                        of schedule.</span></div>
+                            </div>
+                        </div>
+                        <div class="project-card">
+                            <div class="project-image"><span class="project-number">05</span><img
+                                    src="https://images.unsplash.com/photo-1600566752734-2a0cd53dbe86?q=80&w=1200&auto=format&fit=crop"
+                                    alt="Exterior"></div>
+                            <div class="project-info">
+                                <h3>Cascade Rd Exterior Refresh</h3>
+                                <div class="project-details"><span><b>Challenge —</b> aging siding that masked home's
+                                        real value.</span><span><b>Solution —</b> full exterior finish upgrade with new
+                                        trim detailing.</span><span><b>Result —</b> appraisal came in above
+                                        expectations.</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="testimonials section-pad" id="testimonials">
+            <div class="wrap">
+                <div class="eyebrow" data-reveal>Client Testimonials</div>
+                <h2 style="font-size:clamp(2rem,4vw,3.2rem); color:#111; margin:1.4rem 0 3.6rem; max-width:12em;"
+                    data-reveal>What it's like to work with us.</h2>
+                <div class="test-grid">
+                    <div class="test-card" data-reveal>
+                        <div class="stars">★★★★★</div>
+                        <p class="test-quote">SAYA gave us a real number upfront and stuck to it. No surprise invoices,
+                            no vanishing between milestones — just a finished bathroom that looks better than we
+                            imagined.</p>
+                        <div class="test-person">
+                            <div class="test-avatar"><img
+                                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop"
+                                    alt="Rachel"></div>
+                            <div>
+                                <div class="test-name">Rachel M.</div>
+                                <div class="test-role">Wynnton, Columbus</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="test-card" data-reveal>
+                        <div class="stars">★★★★★</div>
+                        <p class="test-quote">The deck team caught a grading issue before it became our problem. That
+                            kind of attention is rare — they build like it's their own house.</p>
+                        <div class="test-person">
+                            <div class="test-avatar"><img
+                                    src="https://images.unsplash.com/photo-1552058544-f2b08422138a?q=80&w=200&auto=format&fit=crop"
+                                    alt="David"></div>
+                            <div>
+                                <div class="test-name">David K.</div>
+                                <div class="test-role">Green Island Hills</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="test-card" data-reveal>
+                        <div class="stars">★★★★★</div>
+                        <p class="test-quote">We interviewed four contractors. SAYA was the only one who walked us
+                            through the actual construction plan instead of just a mood board. Worth every conversation.
+                        </p>
+                        <div class="test-person">
+                            <div class="test-avatar"><img
+                                    src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=200&auto=format&fit=crop"
+                                    alt="Priya"></div>
+                            <div>
+                                <div class="test-name">Priya S.</div>
+                                <div class="test-role">Midland Avenue</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad" id="process">
+            <div class="wrap">
+                <div class="eyebrow" data-reveal>How It Works</div>
+                <h2 style="font-size:clamp(2rem,4vw,3.2rem); margin:1.4rem 0 3.2rem; max-width:12em;" data-reveal>From
+                    first call to final walkthrough.</h2>
+                <div class="process-grid" data-reveal>
+                    <div class="process-step">
+                        <div class="process-line"></div><span class="process-num">01</span>
+                        <h4>Consultation</h4>
+                        <p>We walk the space with you, talk through goals and budget, and give you an honest read on
+                            scope.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-line"></div><span class="process-num">02</span>
+                        <h4>Planning &amp; Design</h4>
+                        <p>Detailed drawings, material selections, and an itemized quote — approved before any work
+                            starts.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-line"></div><span class="process-num">03</span>
+                        <h4>Construction</h4>
+                        <p>A dedicated lead on-site, weekly check-ins, and a schedule you can actually plan around.</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-line"></div><span class="process-num">04</span>
+                        <h4>Final Walkthrough</h4>
+                        <p>We inspect every detail with you before handoff — and stand behind the work after we're gone.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad cta" id="cta">
+            <div class="wrap cta-inner">
+                <div class="eyebrow" style="justify-content:center;" data-reveal>Get Started</div>
+                <h2 style="margin-top:1.2rem;" data-reveal>Ready to Transform Your Home?</h2>
+                <p data-reveal>Let's discuss your renovation goals and create a space you'll love for years to come —
+                    starting with a straightforward, no-pressure consultation.</p>
+                <div style="display:flex; justify-content:center;" data-reveal><a
+                        href="mailto:Sayaconstruction92@gmail.com?subject=Consultation%20Request"
+                        class="btn btn-primary">Book Your Consultation <span class="btn-arrow">→</span></a></div>
+                <div class="cta-meta" data-reveal><span><span>Free</span> initial consultation</span><span><span>2–3
+                            day</span> response time</span><span><span>Licensed</span> &amp; insured</span></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <div class="footer-top">
+                <div class="footer-brand"><a href="#top" class="logo">SAYA<span>.</span></a>
+                    <p>Premium residential construction and renovation, based in Columbus, Georgia. Building with
+                        craftsmanship and integrity since 2015.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Services</h5><a href="#services">Bathroom Renovations</a><a href="#services">Custom Decks</a><a
+                        href="#services">Remodeling</a><a href="#services">Home Improvement</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Company</h5><a href="#projects">Projects</a><a href="#process">Our Process</a><a
+                        href="#testimonials">Reviews</a>
+                </div>
+                <div class="footer-col">
+                    <h5>Get In Touch</h5><a href="mailto:Sayaconstruction92@gmail.com">Sayaconstruction92@gmail.com</a>
+                    <p>Columbus, Georgia</p><a href="#cta" class="btn btn-primary footer-cta-btn"
+                        style="padding:12px 22px; font-size:.78rem;">Schedule Consultation</a>
+                </div>
+            </div>
+            <div class="footer-bottom"><span>© 2026 SAYA Construction. All rights reserved.</span><span>Licensed &amp;
+                    Insured — Columbus, GA</span></div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+            // header
+            const header = document.getElementById('siteHeader');
+            ScrollTrigger.create({ start: 60, end: 99999, onUpdate: self => header.classList.toggle('scrolled', self.scroll() > 60) });
+            // mobile menu
+            const burger = document.getElementById('burgerBtn'), mobileMenu = document.getElementById('mobileMenu');
+            function closeMenu() { burger.classList.remove('active'); mobileMenu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+            burger.addEventListener('click', () => { const isOpen = mobileMenu.classList.toggle('open'); burger.classList.toggle('active', isOpen); burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false'); document.body.style.overflow = isOpen ? 'hidden' : ''; });
+            mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+            // hero reveal
+            gsap.to('.split-inner', { y: '0%', duration: 1.1, stagger: .12, ease: 'power4.out', delay: .3 });
+            gsap.utils.toArray('.hero-sub, .hero-buttons, .trust-row').forEach((el, i) => { gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', delay: .7 + i * .12 }); gsap.set(el, { y: 16 }); });
+            // generic reveal
+            gsap.utils.toArray('[data-reveal]').forEach(el => { gsap.fromTo(el, { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }); });
+            // service images
+            gsap.utils.toArray('.service-media img').forEach(img => { gsap.fromTo(img, { scale: 1.22 }, { scale: 1.08, ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } }); });
+            // process line
+            gsap.utils.toArray('.process-line').forEach((line, i) => { gsap.to(line, { width: '100%', duration: 1, ease: 'power2.out', delay: i * .15, scrollTrigger: { trigger: '.process-grid', start: 'top 80%' } }); });
+            // compare slider
+            const slider = document.getElementById('compareSlider');
+            if (slider) {
+                const after = document.getElementById('compareAfter'), afterImg = document.getElementById('afterImg'), handle = document.getElementById('compareHandle'); let dragging = false;
+                function setPos(x) { const rect = slider.getBoundingClientRect(); let pct = ((x - rect.left) / rect.width) * 100; pct = Math.max(2, Math.min(98, pct)); after.style.width = pct + '%'; handle.style.left = pct + '%'; afterImg.style.width = rect.width + 'px'; }
+                function initWidth() { const rect = slider.getBoundingClientRect(); if (rect.width > 0) afterImg.style.width = rect.width + 'px'; }
+                window.addEventListener('resize', initWidth); window.addEventListener('load', initWidth); setTimeout(initWidth, 400);
+                slider.addEventListener('pointerdown', e => { dragging = true; setPos(e.clientX); slider.setPointerCapture(e.pointerId); });
+                window.addEventListener('pointermove', e => { if (dragging) setPos(e.clientX); });
+                window.addEventListener('pointerup', () => dragging = false);
+                ScrollTrigger.create({ trigger: slider, start: 'top 75%', once: true, onEnter: () => { if (slider.getBoundingClientRect().width > 0) { gsap.fromTo({ p: 20 }, { p: 20 }, { p: 70, duration: 1.6, ease: 'power2.inOut', onUpdate: function () { const rect = slider.getBoundingClientRect(); if (rect.width > 0) setPos(rect.left + rect.width * this.targets()[0].p / 100); } }); } } });
+            }
+            // Featured projects horizontal scroll (desktop) / native (mobile)
+            const projectsSection = document.querySelector('.projects-section'), projectsInner = document.getElementById('projectsInner'), projectsTrack = document.getElementById('projectsTrack'), progressFill = document.getElementById('projProgressFill'), progressCurrent = document.getElementById('projCurrent'), totalProjects = document.querySelectorAll('.project-card').length;
+            if (projectsSection && projectsInner && projectsTrack) {
+                const mm = gsap.matchMedia();
+                mm.add('(min-width: 901px)', () => {
+                    gsap.set(projectsTrack, { x: 0 });
+                    const scrollAmount = Math.max(0, projectsTrack.scrollWidth - projectsInner.clientWidth);
+                    let st = null;
+                    if (scrollAmount > 0) { st = ScrollTrigger.create({ trigger: projectsSection, start: 'top top', end: `+=${scrollAmount}`, pin: projectsInner, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, onUpdate(self) { gsap.set(projectsTrack, { x: -scrollAmount * self.progress }); if (progressFill) progressFill.style.width = (self.progress * 100) + '%'; if (progressCurrent) { const idx = Math.min(totalProjects, Math.floor(self.progress * totalProjects) + 1); progressCurrent.textContent = String(idx).padStart(2, '0'); } } }); } else if (progressFill) progressFill.style.width = '100%';
+                    return () => { if (st) st.kill(); gsap.set(projectsTrack, { x: 0, clearProps: 'transform' }); };
+                });
+                mm.add('(max-width: 900px)', () => { gsap.set(projectsTrack, { clearProps: 'transform' }); if (progressFill) progressFill.style.width = '0%'; if (progressCurrent) progressCurrent.textContent = '01'; });
+                const projectImages = projectsTrack.querySelectorAll('img'); let loadedImages = 0, totalImages = projectImages.length;
+                projectImages.forEach(img => { if (img.complete) loadedImages++; else img.addEventListener('load', () => { loadedImages++; if (loadedImages === totalImages) ScrollTrigger.refresh(); }); });
+                if (loadedImages === totalImages) setTimeout(() => ScrollTrigger.refresh(), 400);
+            }
+            setTimeout(() => ScrollTrigger.refresh(), 1000);
+        });
+    </script>
+</body>
+
+</html>
